@@ -32,7 +32,7 @@ class MediaWikiBaseException(Exception):
     @property
     def message(self) -> str:
         """str: The MediaWiki exception message"""
-        return self._message
+        pass
 
 
 class MediaWikiException(MediaWikiBaseException):
@@ -49,7 +49,7 @@ class MediaWikiException(MediaWikiBaseException):
     @property
     def error(self) -> str:
         """str: The error message that the MediaWiki site returned"""
-        return self._error
+        pass
 
 
 class PageError(MediaWikiBaseException):
@@ -74,12 +74,12 @@ class PageError(MediaWikiBaseException):
     @property
     def title(self) -> str:
         """str: The title that caused the page error"""
-        return self._title
+        pass
 
     @property
     def pageid(self) -> int:
         """int: The page id that caused the page error"""
-        return self._pageid
+        pass
 
 
 class RedirectError(MediaWikiBaseException):
@@ -103,7 +103,7 @@ class RedirectError(MediaWikiBaseException):
     @property
     def title(self) -> str:
         """str: The title that was redirected"""
-        return self._title
+        pass
 
 
 class DisambiguationError(MediaWikiBaseException):
@@ -132,27 +132,27 @@ class DisambiguationError(MediaWikiBaseException):
     @property
     def url(self) -> str:
         """str: The url, if possible, of the disambiguation page"""
-        return self._url
+        pass
 
     @property
     def title(self) -> str:
         """str: The title of the page"""
-        return self._title
+        pass
 
     @property
     def options(self) -> List[str]:
         """list: The list of possible page titles"""
-        return self._options
+        pass
 
     @property
     def unordered_options(self) -> List[str]:
         """list: The list of possible page titles, un-sorted in an attempt to get them as they showup on the page"""
-        return self._unordered_options
+        pass
 
     @property
     def details(self) -> Optional[List[Dict]]:
         """list: The details of the proposed non-disambigous pages"""
-        return self._details
+        pass
 
 
 class HTTPTimeoutError(MediaWikiBaseException):
@@ -173,7 +173,7 @@ class HTTPTimeoutError(MediaWikiBaseException):
     @property
     def query(self) -> str:
         """str: The query that timed out"""
-        return self._query
+        pass
 
 
 class MediaWikiAPIURLError(MediaWikiBaseException):
@@ -190,7 +190,7 @@ class MediaWikiAPIURLError(MediaWikiBaseException):
     @property
     def api_url(self) -> str:
         """str: The api url that raised the exception"""
-        return self._api_url
+        pass
 
 
 class MediaWikiGeoCoordError(MediaWikiBaseException):
@@ -211,7 +211,7 @@ class MediaWikiGeoCoordError(MediaWikiBaseException):
     @property
     def error(self) -> str:
         """str: The error that was thrown when pulling GeoCoordinates"""
-        return self._error
+        pass
 
 
 class MediaWikiCategoryTreeError(MediaWikiBaseException):
@@ -233,7 +233,7 @@ class MediaWikiCategoryTreeError(MediaWikiBaseException):
     def category(self) -> str:
         """ str: The category that threw an exception during category tree \
                  generation """
-        return self._category
+        pass
 
 
 class MediaWikiLoginError(MediaWikiBaseException):
@@ -249,7 +249,7 @@ class MediaWikiLoginError(MediaWikiBaseException):
     @property
     def error(self) -> str:
         """str: The error message that the MediaWiki site returned"""
-        return self._error
+        pass
 
 
 class MediaWikiForbidden(MediaWikiBaseException):

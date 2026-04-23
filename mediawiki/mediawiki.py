@@ -130,7 +130,7 @@ class MediaWiki:
 
         Note:
             Not settable"""
-        return self._version
+        pass
 
     @property
     def api_version(self) -> Optional[str]:
@@ -138,7 +138,7 @@ class MediaWiki:
 
         Note:
             Not settable"""
-        return self._api_version_str
+        pass
 
     @property
     def base_url(self) -> str:
@@ -146,7 +146,7 @@ class MediaWiki:
 
         Note:
             Not settable"""
-        return self._base_url if self._base_url else ""
+        pass
 
     @property
     def extensions(self) -> List[str]:
@@ -154,42 +154,38 @@ class MediaWiki:
 
         Note:
             Not settable"""
-        return self._extensions if self._extensions else []
+        pass
 
     # settable properties
     @property
     def rate_limit(self) -> bool:
         """bool: Turn on or off Rate Limiting"""
-        return self._config.rate_limit
+        pass
 
     @rate_limit.setter
     def rate_limit(self, rate_limit: bool):
         """Turn on or off rate limiting"""
-        self._config.rate_limit = rate_limit
-        if self._config._clear_memoized:
-            self.clear_memoized()
+        pass
 
     @property
     def proxies(self) -> Optional[Dict]:
         """dict: Turn on, off, or set proxy use with the Requests library"""
-        return self._config.proxies
+        pass
 
     @proxies.setter
     def proxies(self, proxies: Optional[Dict]):
         """Turn on, off, or set proxy use through the Requests library"""
-        self._config.proxies = proxies
-        if self._config._reset_session:
-            self._reset_session()
+        pass
 
     @property
     def use_cache(self) -> bool:
         """bool: Whether caching should be used; on (**True**) or off (**False**)"""
-        return self._config.use_cache
+        pass
 
     @use_cache.setter
     def use_cache(self, use_cache: bool):
         """toggle using the cache or not"""
-        self._config.use_cache = use_cache
+        pass
 
     @property
     def rate_limit_min_wait(self) -> timedelta:
@@ -197,12 +193,12 @@ class MediaWiki:
 
         Note:
              Only used if rate_limit is **True**"""
-        return self._config.rate_limit_min_wait
+        pass
 
     @rate_limit_min_wait.setter
     def rate_limit_min_wait(self, min_wait: timedelta):
         """Set minimum wait to use for rate limiting"""
-        self._config.rate_limit_min_wait = min_wait
+        pass
 
     @property
     def timeout(self) -> Optional[float]:
@@ -210,24 +206,22 @@ class MediaWiki:
 
         Note:
             Use **None** for no response timeout"""
-        return self._config.timeout
+        pass
 
     @timeout.setter
     def timeout(self, timeout: Optional[float]):
         """Set request timeout in seconds (or fractions of a second)"""
-        self._config.timeout = timeout
+        pass
 
     @property
     def verify_ssl(self) -> Union[bool, str]:
         """bool | str: Verify SSL when using requests or path to cert file"""
-        return self._config.verify_ssl
+        pass
 
     @verify_ssl.setter
     def verify_ssl(self, verify_ssl: Union[bool, str]):
         """Set request verify SSL parameter; defaults to True if issue"""
-        self._config.verify_ssl = verify_ssl
-        if self._config._reset_session:
-            self._reset_session()
+        pass
 
     @property
     def language(self) -> str:
@@ -237,14 +231,12 @@ class MediaWiki:
             Use correct language titles with the updated API URL
         Note:
             Some API URLs do not encode language; unable to update if this is the case"""
-        return self._config.lang
+        pass
 
     @language.setter
     def language(self, lang: str):
         """Set the language to use; attempts to change the API URL"""
-        self._config.lang = lang
-        if self._config._clear_memoized:
-            self.clear_memoized()
+        pass
 
     @property
     def category_prefix(self) -> str:
@@ -252,28 +244,26 @@ class MediaWiki:
 
         Note:
             Use the correct category name for the language selected"""
-        return self._config.category_prefix
+        pass
 
     @category_prefix.setter
     def category_prefix(self, prefix: str):
         """Set the category prefix correctly"""
-        self._config.category_prefix = prefix
+        pass
 
     @property
     def user_agent(self) -> str:
         """str: User agent string
 
         Note: If using in as part of another project, this should be changed"""
-        return self._config.user_agent
+        pass
 
     @user_agent.setter
     def user_agent(self, user_agent: str):
         """Set the new user agent string
 
         Note: Will need to re-log into the MediaWiki if user agent string is changed"""
-        self._config.user_agent = user_agent
-        if self._config._reset_session:
-            self._reset_session()
+        pass
 
     @property
     def api_url(self) -> str:
@@ -281,7 +271,7 @@ class MediaWiki:
 
         Note:
             Not settable; See :py:func:`mediawiki.MediaWiki.set_api_url`"""
-        return self._config.api_url
+        pass
 
     @property
     def memoized(self) -> Dict[Any, Any]:
@@ -290,28 +280,27 @@ class MediaWiki:
         Note:
             Not settable; see
             :py:func:`mediawiki.MediaWiki.clear_memoized`"""
-        return self._cache
+        pass
 
     @property
     def refresh_interval(self) -> Optional[int]:
         """int: The interval at which the memoize cache is to be refresh"""
-        return self._config.refresh_interval
+        pass
 
     @refresh_interval.setter
     def refresh_interval(self, refresh_interval: int):
         """Set the new cache refresh interval"""
-        self._config.refresh_interval = refresh_interval
+        pass
 
     @property
     def http_auth(self) -> Optional[HTTPAuthenticator]:
         """tuple|callable: HTTP authenticator to use to access the mediawiki site"""
-        return self._config.http_auth
+        pass
 
     @http_auth.setter
     def http_auth(self, http_auth: Optional[HTTPAuthenticator]):
         """Set the HTTP authenticator, if needed, to use to access the mediawiki site"""
-        self._config.http_auth = http_auth
-        self._session.auth = http_auth
+        pass
 
     def login(self, username: str, password: str, strict: bool = True) -> bool:
         """Login as specified user
@@ -329,36 +318,7 @@ class MediaWiki:
             Per the MediaWiki API, one should use the `bot password`; \
                 see https://www.mediawiki.org/wiki/API:Login for more information
         """
-        # get login token
-        params = {
-            "action": "query",
-            "meta": "tokens",
-            "type": "login",
-            "format": "json",
-        }
-        token_res = self._get_response(params)
-        if "query" in token_res and "tokens" in token_res["query"]:
-            token = token_res["query"]["tokens"]["logintoken"]
-        else:
-            return False
-
-        params = {
-            "action": "login",
-            "lgname": username,
-            "lgpassword": password,
-            "lgtoken": token,
-            "format": "json",
-        }
-
-        res = self._post_response(params)
-        if res["login"]["result"] == "Success":
-            self._is_logged_in = True
-            return True
-        self._is_logged_in = False
-        reason = res["login"]["reason"]
-        if strict:
-            raise MediaWikiLoginError(f"MediaWiki login failure: {reason}")
-        return False
+        pass
 
     # non-properties
     def set_api_url(
@@ -379,47 +339,15 @@ class MediaWiki:
             :py:func:`mediawiki.exceptions.MediaWikiAPIURLError`: if the \
                 url is not a valid MediaWiki site or login fails
         """
-        old_api_url = self._config.api_url
-        old_lang = self._config.lang
-        self._config.lang = lang.lower()
-        self._config.api_url = api_url.format(lang=self._config.lang)
-        self._config.username = username
-        self._config.password = password
-        self._is_logged_in = False
-        try:
-            if self._config.username is not None and self._config.password is not None:
-                self.login(self._config.username, self._config.password)
-            self._get_site_info()
-            self.__supported_languages = None  # reset this
-            self.__available_languages = None  # reset this
-        except (rex.ConnectTimeout, MediaWikiException) as exc:
-            # reset api url and lang in the event that the exception was caught
-            self._config.api_url = old_api_url
-            self._config.lang = old_lang
-            raise MediaWikiAPIURLError(api_url) from exc
-        self.clear_memoized()
+        pass
 
     def _reset_session(self):
         """Set session information"""
-        if self._session:
-            self._session.close()
-
-        headers = {"User-Agent": self._config.user_agent}
-        self._session = requests.Session()
-        self._session.auth = self._config.http_auth
-        self._session.headers.update(headers)
-        if self._config.proxies is not None:
-            self._session.proxies.update(self._config.proxies)
-        self._session.verify = self._config.verify_ssl
-
-        self._is_logged_in = False
-        self._config._reset_session = False
+        pass
 
     def clear_memoized(self):
         """Clear memoized (cached) values"""
-        if hasattr(self, "_cache"):
-            self._cache.clear()
-        self._config._clear_memoized = False
+        pass
 
     # non-setup functions
     @property
@@ -428,12 +356,7 @@ class MediaWiki:
 
         Note:
             Not Settable"""
-        if self.__supported_languages is None:
-            res = self.wiki_request({"meta": "siteinfo", "siprop": "languages"})
-            tmp = res["query"]["languages"]
-            supported = {lang["code"]: lang["*"] for lang in tmp}
-            self.__supported_languages = supported
-        return self.__supported_languages
+        pass
 
     @property
     def available_languages(self) -> Dict[str, bool]:
@@ -441,21 +364,12 @@ class MediaWiki:
 
         Note:
             Not Settable"""
-        if self.__available_languages is None:
-            available = {}
-            for lang in self.supported_languages:
-                try:
-                    MediaWiki(lang=lang)
-                    available[lang] = True
-                except (rex.ConnectionError, rex.ConnectTimeout, MediaWikiException, MediaWikiAPIURLError):
-                    available[lang] = False
-            self.__available_languages = available
-        return self.__available_languages
+        pass
 
     @property
     def logged_in(self) -> bool:
         """bool: Returns if logged into the MediaWiki site"""
-        return self._is_logged_in
+        pass
 
     def random(self, pages: int = 1) -> Union[str, List[str]]:
         """Request a random page title or list of random titles
@@ -464,15 +378,7 @@ class MediaWiki:
             pages (int): Number of random pages to return
         Returns:
             list or int: A list of random page titles or a random page title if pages = 1"""
-        if pages is None or pages < 1:
-            raise ValueError("Number of pages must be greater than 0")
-
-        query_params = {"list": "random", "rnnamespace": 0, "rnlimit": pages}
-
-        request = self.wiki_request(query_params)
-        titles = [page["title"] for page in request["query"]["random"]]
-
-        return titles[0] if len(titles) == 1 else titles
+        pass
 
     @memoize
     def allpages(self, query: str = "", results: int = 10) -> List[str]:
@@ -486,15 +392,7 @@ class MediaWiki:
         Note:
             Could add ability to continue past the limit of 500
         """
-        max_pull = 500
-        limit = min(results, max_pull) if results is not None else max_pull
-        query_params = {"list": "allpages", "aplimit": limit, "apfrom": query}
-
-        request = self.wiki_request(query_params)
-
-        self._check_error_response(request, query)
-
-        return [page["title"] for page in request["query"]["allpages"]]
+        pass
 
     @memoize
     def search(
@@ -511,31 +409,7 @@ class MediaWiki:
         Note:
             Could add ability to continue past the limit of 500
         """
-
-        self._check_query(query, "Query must be specified")
-
-        max_pull = 500
-
-        search_params = {
-            "list": "search",
-            "srprop": "",
-            "srlimit": min(results, max_pull) if results is not None else max_pull,
-            "srsearch": query,
-            "sroffset": 0,  # this is what will be used to pull more than the max
-        }
-        if suggestion:
-            search_params["srinfo"] = "suggestion"
-
-        raw_results = self.wiki_request(search_params)
-
-        self._check_error_response(raw_results, query)
-
-        search_results = [d["title"] for d in raw_results["query"]["search"]]
-
-        if suggestion:
-            sug = raw_results["query"]["searchinfo"]["suggestion"] if raw_results["query"].get("searchinfo") else None
-            return search_results, sug
-        return search_results
+        pass
 
     @memoize
     def suggest(self, query: str) -> Optional[str]:
@@ -547,12 +421,7 @@ class MediaWiki:
         Returns:
             String or None: Suggested page title or **None** if no suggestion found
         """
-        res, suggest = self.search(query, results=1, suggestion=True)
-        try:
-            title = res[0] or suggest
-        except IndexError:  # page doesn't exist
-            title = None
-        return title
+        pass
 
     @memoize
     def geosearch(
@@ -583,40 +452,7 @@ class MediaWiki:
         Raises:
             ValueError: If either the passed latitude or longitude are not coercible to a Decimal
         """
-
-        def test_lat_long(val):
-            """handle testing lat and long"""
-            if not isinstance(val, Decimal):
-                error = (
-                    "Latitude and Longitude must be specified either as "
-                    "a Decimal or in formats that can be coerced into "
-                    "a Decimal."
-                )
-                try:
-                    return Decimal(val)
-                except (DecimalException, TypeError) as exc:
-                    raise ValueError(error) from exc
-            return val
-
-        # end local function
-        max_pull = 500
-
-        limit = min(results, max_pull) if results is not None else max_pull
-        params = {"list": "geosearch", "gsradius": radius, "gslimit": limit}
-        if title is not None:
-            if auto_suggest:
-                title = self.suggest(title)
-            params["gspage"] = title
-        else:
-            lat = test_lat_long(latitude)
-            lon = test_lat_long(longitude)
-            params["gscoord"] = f"{lat}|{lon}"
-
-        raw_results = self.wiki_request(params)
-
-        self._check_error_response(raw_results, title if title else "Page Title Not Provided")
-
-        return [d["title"] for d in raw_results["query"]["geosearch"]]
+        pass
 
     @memoize
     def opensearch(self, query: str, results: int = 10, redirect: bool = True) -> List[Tuple[str, str, str]]:
@@ -633,24 +469,7 @@ class MediaWiki:
             The Opensearch API does not support pulling more than the maximum of 500
         Raises:
         """
-
-        self._check_query(query, "Query must be specified")
-        max_pull = 500
-
-        query_params = {
-            "action": "opensearch",
-            "search": query,
-            "limit": (min(results, max_pull) if results is not None else max_pull),
-            "redirects": ("resolve" if redirect else "return"),
-            "warningsaserror": True,
-            "namespace": "",
-        }
-
-        out = self.wiki_request(query_params)
-
-        self._check_error_response(out, query)
-
-        return [(item, out[2][i], out[3][i]) for i, item in enumerate(out[1])]
+        pass
 
     @memoize
     def prefixsearch(self, prefix: str, results: int = 10) -> List[str]:
@@ -670,22 +489,7 @@ class MediaWiki:
             Note:
                 Could add ability to continue past the limit of 500
         """
-
-        self._check_query(prefix, "Prefix must be specified")
-
-        query_params = {
-            "list": "prefixsearch",
-            "pssearch": prefix,
-            "pslimit": ("max" if (results > 500 or results is None) else results),
-            "psnamespace": 0,
-            "psoffset": 0,  # parameterize to skip to later in the list?
-        }
-
-        raw_results = self.wiki_request(query_params)
-
-        self._check_error_response(raw_results, prefix)
-
-        return [rec["title"] for rec in raw_results["query"]["prefixsearch"]]
+        pass
 
     @memoize
     def summary(self, title: str, sentences: int = 0, chars: int = 0, auto_suggest: bool = True, redirect: bool = True):
@@ -704,8 +508,7 @@ class MediaWiki:
                 0 then the entire first section is returned
             Note:
                 If the page doesn't match the provided title, try setting auto_suggest to `False`"""
-        page_info = self.page(title, auto_suggest=auto_suggest, redirect=redirect)
-        return page_info.summarize(sentences, chars)
+        pass
 
     @memoize
     def categorymembers(
@@ -721,58 +524,7 @@ class MediaWiki:
             Tuple or List: Either a tuple ([pages], [subcategories]) or just the list of pages
         Note:
             Set results to **None** to get all results"""
-        self._check_query(category, "Category must be specified")
-
-        max_pull = 500
-        search_params = {
-            "list": "categorymembers",
-            "cmprop": "ids|title|type",
-            "cmtype": ("page|subcat|file" if subcategories else "page|file"),
-            "cmlimit": (min(results, max_pull) if results is not None else max_pull),
-            "cmtitle": f"{self.category_prefix}:{category}",
-        }
-        pages = []
-        subcats = []
-        returned_results = 0
-        finished = False
-        last_cont: Dict = {}
-        while not finished:
-            params = search_params.copy()
-            params.update(last_cont)
-            raw_res = self.wiki_request(params)
-
-            self._check_error_response(raw_res, category)
-
-            current_pull = len(raw_res["query"]["categorymembers"])
-            for rec in raw_res["query"]["categorymembers"]:
-                if rec["type"] in ("page", "file"):
-                    pages.append(rec["title"])
-                elif rec["type"] == "subcat":
-                    tmp = rec["title"]
-                    if tmp.startswith(self.category_prefix):
-                        tmp = tmp[len(self.category_prefix) + 1 :]
-                    subcats.append(tmp)
-
-            cont = raw_res.get("query-continue", False)
-            if cont and "categorymembers" in cont:
-                cont = cont["categorymembers"]
-            else:
-                cont = raw_res.get("continue", False)
-
-            if cont is False or last_cont == cont:
-                break
-
-            returned_results += current_pull
-            if results is None or (results - returned_results > 0):
-                last_cont = cont
-            else:
-                finished = True
-
-            if results is not None and results - returned_results < max_pull:
-                search_params["cmlimit"] = results - returned_results
-        # end while loop
-
-        return (pages, subcats) if subcategories else pages
+        pass
 
     def categorytree(self, category: str, depth: int = 5) -> Dict[str, Any]:
         """Generate the Category Tree for the given categories
@@ -797,19 +549,7 @@ class MediaWiki:
                 }
 
         .. versionadded:: 0.3.10"""
-
-        # make it simple to use both a list or a single category term
-        cats = [category] if not isinstance(category, list) else category
-
-        self.__category_parameter_verification(cats, depth, category)
-
-        results: Dict = {}
-        categories: Dict = {}
-        links: Dict = {}
-
-        for cat in [x for x in cats if x]:
-            self.__cat_tree_rec(cat, depth, results, 0, categories, links)
-        return results
+        pass
 
     def page(self, title=None, pageid=None, auto_suggest=True, redirect=True, preload=False):
         """Get MediaWiki page based on the provided title or pageid
@@ -828,16 +568,7 @@ class MediaWiki:
             Title takes precedence over pageid if both are provided
         Note:
             If the page doesn't match the provided title, try setting auto_suggest to `False`"""
-        if (title is None or title.strip() == "") and pageid is None:
-            raise ValueError("Either a title or a pageid must be specified")
-        if title:
-            if auto_suggest:
-                temp_title = self.suggest(title)
-                if temp_title is None:  # page doesn't exist
-                    raise PageError(title=title)
-                title = temp_title
-            return MediaWikiPage(self, title, redirect=redirect, preload=preload)
-        return MediaWikiPage(self, pageid=pageid, preload=preload)
+        pass
 
     def wiki_request(self, params: Dict[str, Any]) -> Dict[Any, Any]:
         """ Make a request to the MediaWiki API using the given search
@@ -850,168 +581,43 @@ class MediaWiki:
             Note:
                 Useful when wanting to query the MediaWiki site for some \
                 value that is not part of the wrapper API """
-
-        params["format"] = "json"
-        if "action" not in params:
-            params["action"] = "query"
-
-        limit = self._config.rate_limit
-        last_call = self._config._rate_limit_last_call
-        if limit and last_call and last_call + self._config.rate_limit_min_wait > datetime.now():
-            # call time to quick for rate limited api requests, wait
-            wait_time = (last_call + self._config.rate_limit_min_wait) - datetime.now()
-            time.sleep(wait_time.total_seconds())
-
-        req = self._get_response(params)
-
-        if self._config.rate_limit:
-            self._config._rate_limit_last_call = datetime.now()
-
-        return req
+        pass
 
     # Protected functions
     def _get_site_info(self):
         """Parse out the Wikimedia site information including API Version and Extensions"""
-
-        response = self.wiki_request({"meta": "siteinfo", "siprop": "extensions|general"})
-
-        # parse what we need out here!
-        query = response.get("query", None)
-        if query is None or query.get("general", None) is None:
-            raise MediaWikiException("Missing query in response")
-
-        gen = query.get("general", None)
-
-        api_version = gen["generator"].split(" ")[1].split("-")[0]
-
-        major_minor = [int(i) for i in api_version.split(".")]
-
-        self._api_version = tuple(major_minor)
-        self._api_version_str = ".".join([str(x) for x in self._api_version])
-
-        # parse the base url out
-        tmp = gen.get("server", "")
-        if tmp == "":
-            raise MediaWikiException("Unable to parse base url")
-        if tmp.startswith("http://") or tmp.startswith("https://"):
-            self._base_url = tmp
-        elif gen["base"].startswith("https:"):
-            self._base_url = f"https:{tmp}"
-        else:
-            self._base_url = f"http:{tmp}"
-
-        self._extensions = [ext["name"] for ext in query["extensions"]]
-        self._extensions = sorted(list(set(self._extensions)))
+        pass
 
     # end _get_site_info
 
     @staticmethod
     def _check_error_response(response, query: str):
         """check for default error messages and throw correct exception"""
-        if "error" in response:
-            http_error = ["HTTP request timed out.", "Pool queue is full"]
-            geo_error = [
-                "Page coordinates unknown.",
-                "One of the parameters gscoord, gspage, gsbbox is required",
-                "Invalid coordinate provided",
-            ]
-            err = response["error"]["info"]
-            if err in http_error:
-                raise HTTPTimeoutError(query)
-            if err in geo_error:
-                raise MediaWikiGeoCoordError(err)
-            raise MediaWikiException(err)
+        pass
 
     @staticmethod
     def _check_query(value, message: str):
         """check if the query is 'valid'"""
-        if value is None or value.strip() == "":
-            raise ValueError(message)
+        pass
 
     @staticmethod
     def __category_parameter_verification(cats, depth, category):
         # parameter verification
-        if len(cats) == 1 and (cats[0] is None or cats[0] == ""):
-            msg = (
-                "CategoryTree: Parameter 'category' must either "
-                "be a list of one or more categories or a string; "
-                f"provided: '{category}'"
-            )
-            raise ValueError(msg)
-
-        if depth is not None and depth < 1:
-            msg = "CategoryTree: Parameter 'depth' must be either None (for the full tree) or be greater than 0"
-            raise ValueError(msg)
+        pass
 
     def __cat_tree_rec(
         self, cat: str, depth: int, tree: Dict[str, Any], level: int, categories: Dict[str, Any], links: Dict[str, Any]
     ):
         """recursive function to build out the tree"""
-        tree[cat] = {}
-        tree[cat]["depth"] = level
-        tree[cat]["sub-categories"] = {}
-        tree[cat]["links"] = []
-        tree[cat]["parent-categories"] = []
-        parent_cats = []
-
-        if cat not in categories:
-            tries = 0
-            while True:
-                if tries > 10:
-                    raise MediaWikiCategoryTreeError(cat)
-                try:
-                    pag = self.page(f"{self.category_prefix}:{cat}")
-                    categories[cat] = pag
-                    parent_cats = categories[cat].categories
-                    links[cat] = self.categorymembers(cat, results=None, subcategories=True)
-                    break
-                except PageError as exc:
-                    raise PageError(f"{self.category_prefix}:{cat}") from exc
-                except KeyboardInterrupt as exc:
-                    raise exc
-                except Exception:
-                    tries = tries + 1
-                    # TODO: Should this really sleep?
-                    time.sleep(1)
-        else:
-            parent_cats = categories[cat].categories
-
-        tree[cat]["parent-categories"].extend(parent_cats)
-        tree[cat]["links"].extend(links[cat][0])
-
-        if depth and level >= depth:
-            for ctg in links[cat][1]:
-                tree[cat]["sub-categories"][ctg] = None
-        else:
-            for ctg in links[cat][1]:
-                self.__cat_tree_rec(
-                    ctg,
-                    depth,
-                    tree[cat]["sub-categories"],
-                    level + 1,
-                    categories,
-                    links,
-                )
+        pass
 
     def _get_response(self, params: Dict[str, Any]) -> Dict[str, Any]:
         """wrap the call to the requests package"""
-        try:
-            r = self._session.get(self._config.api_url, params=params, timeout=self._config.timeout)
-            if r.status_code == 403:
-                raise MediaWikiForbidden(f"{self.api_url} return a 403 Forbidden; likely need to login!")
-            return r.json()
-        except JSONDecodeError:
-            return {}
+        pass
 
     def _post_response(self, params: Dict[str, Any]) -> Dict[str, Any]:
         """wrap a post call to the requests package"""
-        try:
-            r = self._session.post(self._config.api_url, data=params, timeout=self._config.timeout)
-            if r.status_code == 403:
-                raise MediaWikiForbidden(f"{self.api_url} return a 403 Forbidden; likely need to login!")
-            return r.json()
-        except JSONDecodeError:
-            return {}
+        pass
 
 
 # end MediaWiki class

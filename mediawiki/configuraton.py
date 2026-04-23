@@ -111,19 +111,12 @@ class Configuration:
             Use correct language titles with the updated API URL
         Note:
             Some API URLs do not encode language; unable to update if this is the case"""
-        return self._lang
+        pass
 
     @lang.setter
     def lang(self, language: str):
         """Set the language to use; attempts to change the API URL"""
-        if self._lang == language.lower():
-            return
-        url = self._api_url
-        tmp = url.replace(f"/{self._lang}.", f"/{language.lower()}.")
-
-        self.api_url = tmp
-        self._lang = language.lower()
-        self._clear_memoized = True
+        pass
 
     @property
     def api_url(self) -> str:
@@ -131,15 +124,11 @@ class Configuration:
 
         Note:
             Not settable; See :py:func:`mediawiki.MediaWiki.set_api_url`"""
-        return self._api_url
+        pass
 
     @api_url.setter
     def api_url(self, api_url: str):
-        self._lang = self.lang.lower()
-        self._api_url = api_url.format(lang=self._lang)
-
-        # reset session
-        self._reset_session = True
+        pass
 
     @property
     def category_prefix(self) -> str:
@@ -147,12 +136,12 @@ class Configuration:
 
         Note:
             Use the correct category name for the language selected"""
-        return self._category_prefix
+        pass
 
     @category_prefix.setter
     def category_prefix(self, category_prefix: str):
         """Set the category prefix correctly"""
-        self._category_prefix = category_prefix[:-1] if category_prefix[-1:] == ":" else category_prefix
+        pass
 
     @property
     def user_agent(self) -> str:
@@ -160,7 +149,7 @@ class Configuration:
 
         Note:
             If using in as part of another project, this should be changed"""
-        return self._user_agent
+        pass
 
     @user_agent.setter
     def user_agent(self, user_agent: str):
@@ -168,45 +157,37 @@ class Configuration:
 
         Note:
             Will need to re-log into the MediaWiki if user agent string is changed"""
-        self._user_agent = user_agent
+        pass
 
     @property
     def proxies(self) -> Optional[Dict]:
         """dict: Turn on, off, or set proxy use with the Requests library"""
-        return self._proxies
+        pass
 
     @proxies.setter
     def proxies(self, proxies: Optional[Dict]):
         """Turn on, off, or set proxy use through the Requests library"""
-        self._proxies = proxies if isinstance(proxies, dict) else None
-
-        # reset session
-        self._reset_session = True
+        pass
 
     @property
     def verify_ssl(self) -> Union[bool, str]:
         """bool | str: Verify SSL when using requests or path to cert file"""
-        return self._verify_ssl
+        pass
 
     @verify_ssl.setter
     def verify_ssl(self, verify_ssl: Union[bool, str, None]):
         """Set request verify SSL parameter; defaults to True if issue"""
-        self._verify_ssl = verify_ssl if isinstance(verify_ssl, (bool, str)) else True
-
-        # reset session
-        self._reset_session = True
+        pass
 
     @property
     def rate_limit(self) -> bool:
         """bool: Turn on or off Rate Limiting"""
-        return self._rate_limit
+        pass
 
     @rate_limit.setter
     def rate_limit(self, rate_limit: bool):
         """Turn on or off rate limiting"""
-        self._rate_limit = bool(rate_limit)
-        self._rate_limit_last_call = None
-        self._clear_memoized = True
+        pass
 
     @property
     def rate_limit_min_wait(self) -> timedelta:
@@ -214,55 +195,52 @@ class Configuration:
 
         Note:
             Only used if rate_limit is **True**"""
-        return self._rate_limit_min_wait
+        pass
 
     @rate_limit_min_wait.setter
     def rate_limit_min_wait(self, min_wait: timedelta):
         """Set minimum wait to use for rate limiting"""
-        self._rate_limit_min_wait = min_wait
-        self._rate_limit_last_call = None
+        pass
 
     @property
     def username(self) -> Optional[str]:
         """str | None: Username to use to log into the mediawiki site"""
-        return self._username
+        pass
 
     @username.setter
     def username(self, username: Optional[str]):
         """set the username, if needed, to log into the mediawiki site"""
-        self._username = username
+        pass
 
     @property
     def password(self) -> Optional[str]:
         """str | None: Password to use to log into the mediawiki site"""
-        return self._password
+        pass
 
     @password.setter
     def password(self, password: Optional[str]):
         """set the password, if needed, to log into the mediawiki site"""
-        self._password = password
+        pass
 
     @property
     def refresh_interval(self) -> Optional[int]:
         """int | None: The interval at which the memoize cache is to be refresh"""
-        return self._refresh_interval
+        pass
 
     @refresh_interval.setter
     def refresh_interval(self, refresh_interval: Optional[int]):
         "Set the new cache refresh interval" ""
-        self._refresh_interval = (
-            refresh_interval if isinstance(refresh_interval, int) and refresh_interval > 0 else None
-        )
+        pass
 
     @property
     def use_cache(self) -> bool:
         """bool: Whether caching should be used; on (**True**) or off (**False**)"""
-        return self._use_cache
+        pass
 
     @use_cache.setter
     def use_cache(self, use_cache: bool):
         """toggle using the cache or not"""
-        self._use_cache = bool(use_cache)
+        pass
 
     @property
     def timeout(self) -> Optional[float]:
@@ -270,19 +248,19 @@ class Configuration:
 
         Note:
             Use **None** for no response timeout"""
-        return self._timeout
+        pass
 
     @timeout.setter
     def timeout(self, timeout: Optional[float]):
         """Set request timeout in seconds (or fractions of a second)"""
-        self._timeout = None if timeout is None else float(timeout)
+        pass
 
     @property
     def http_auth(self) -> Optional[HTTPAuthenticator]:
         """tuple|callable: HTTP authenticator to use to access the mediawiki site"""
-        return self._http_auth
+        pass
 
     @http_auth.setter
     def http_auth(self, http_auth: Optional[HTTPAuthenticator]):
         """Set the HTTP authenticator, if needed, to use to access the mediawiki site"""
-        self._http_auth = http_auth
+        pass
